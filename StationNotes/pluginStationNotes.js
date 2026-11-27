@@ -98,7 +98,7 @@
             const icon = document.createElement('i');
             icon.classList.add('fa-solid', noteIcon);
 
-            if (useTooltip) icon.setAttribute('data-tooltip', stationNotesHTML);
+            if (useTooltip) icon.setAttribute('data-tooltip', `<div style="text-align: left;">${stationNotesHTML}</div>`);
             icon.setAttribute('aria-label', stationNotesHTML.replace(/\.(?:<[^>]*>)*<br\s*\/?>/gi, '. ').replace(/<[^>]*>/g, '').trim());
 
             icon.id = 'station-notes-plugin';
@@ -188,7 +188,7 @@
 
                 const popupVisible = popup && popup.style.display !== 'none' && popup.offsetParent !== null;
                 const newTitle = `Notes for ${freq} MHz`;
-                const newContent = `<p style="text-align: center;">${stationNotesHTML}</p>`;
+                const newContent = `<p style="text-align: left;">${stationNotesHTML}</p>`;
 
                 // Offset formula
                 if (!popupVisible && !firstPopup) {
